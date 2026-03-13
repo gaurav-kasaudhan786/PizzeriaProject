@@ -1,0 +1,31 @@
+<div class="card mb-3 shadow-sm border-0 rounded-4 overflow-hidden">
+  <div class="row g-0 align-items-stretch">
+    <div class="col-md-3 bg-light d-flex align-items-center justify-content-center p-3">
+      <img [src]="item.pizza.image" class="img-fluid rounded-3" style="max-height: 120px; object-fit: cover;" alt="{{ item.pizza.name }}">
+    </div>
+    <div class="col-md-6 d-flex align-items-center">
+      <div class="card-body">
+        <h5 class="card-title fw-bold mb-1">{{ item.pizza.name }}</h5>
+        <div class="text-muted small mb-2">Base Price: ₹{{ item.pizza.price }} &times; {{ item.quantity }}</div>
+        
+        <div *ngIf="item.ingredients.length > 0">
+          <p class="mb-1 small fw-bold">Extras Added:</p>
+          <span class="badge bg-secondary me-1 mb-1" *ngFor="let ing of item.ingredients">
+            {{ ing.name }} (+₹{{ ing.price }})
+          </span>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3 bg-light border-start text-end p-3 d-flex flex-column align-items-end justify-content-center h-100">
+      <h4 class="text-primary fw-bold mb-3">₹{{ item.itemTotal }}</h4>
+      <div class="d-flex flex-column gap-2">
+        <button class="btn btn-outline-secondary btn-sm rounded-pill px-3" (click)="onCustomize()">
+          <i class="bi bi-pencil me-1"></i> Add Extras
+        </button>
+        <button class="btn btn-outline-danger btn-sm rounded-pill px-3" (click)="onRemove()">
+          <i class="bi bi-trash me-1"></i> Remove
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

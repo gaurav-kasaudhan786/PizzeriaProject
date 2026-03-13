@@ -1,0 +1,38 @@
+<div class="bg-light py-5 mb-4 border-bottom">
+  <div class="container text-center">
+    <h1 class="display-4 fw-bold">Our Menu</h1>
+    <p class="lead text-muted">A delicious selection of hand-crafted pizzas.</p>
+  </div>
+</div>
+
+<div class="container my-5" style="min-height: 50vh;">
+  
+  <div *ngIf="successMessage" class="alert alert-success alert-dismissible fade show d-flex align-items-center shadow-sm" role="alert">
+    <i class="bi bi-check-circle-fill fs-4 me-3"></i> 
+    <span class="flex-grow-1">{{ successMessage }}</span>
+    <button type="button" class="btn-close" (click)="successMessage = ''" aria-label="Close"></button>
+    <a routerLink="/cart" class="btn btn-sm btn-success ms-3 fw-bold rounded-pill px-3">Go to Cart</a>
+  </div>
+
+  <div *ngIf="loading" class="text-center py-5 my-5">
+    <div class="spinner-border text-warning" style="width: 3rem; height: 3rem;" role="status">
+      <span class="visually-hidden">Loading...</span>
+    </div>
+    <h4 class="mt-4 text-muted">Loading our delicious menu...</h4>
+  </div>
+
+  <div *ngIf="error" class="alert alert-danger shadow-sm" role="alert">
+    <i class="bi bi-exclamation-triangle-fill me-2 fs-5"></i> {{ error }}
+  </div>
+
+  <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4" *ngIf="!loading && !error">
+    <div class="col" *ngFor="let pizza of pizzas">
+      <app-pizza-card [pizza]="pizza" (addToCart)="onAddToCart($event)"></app-pizza-card>
+    </div>
+  </div>
+  
+  <div *ngIf="!loading && !error && pizzas.length === 0" class="text-center py-5 my-5">
+    <i class="bi bi-emoji-frown display-1 text-muted mb-3 d-block opacity-50"></i>
+    <h3 class="text-muted fw-light">No pizzas available right now.</h3>
+  </div>
+</div>

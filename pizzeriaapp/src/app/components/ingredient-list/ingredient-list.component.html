@@ -1,0 +1,11 @@
+<div class="list-group-item d-flex justify-content-between align-items-center py-3 border-start-0 border-end-0 border-top-0">
+  <div>
+    <div class="form-check">
+      <input class="form-check-input" type="checkbox" [checked]="isSelected" (change)="onToggle()" [id]="'ing-' + ingredient._id">
+      <label class="form-check-label ms-2 fw-medium" [for]="'ing-' + ingredient._id">
+        {{ ingredient.name }}
+      </label>
+    </div>
+  </div>
+  <span class="badge bg-primary rounded-pill px-3 py-2">+₹{{ ingredient.price }}</span>
+</div>
